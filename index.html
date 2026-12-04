@@ -81,6 +81,7 @@ pre{white-space:pre-wrap;background:var(--tint);border-radius:14px;padding:14px;
 .wl .card{background:var(--hero);border-color:var(--hero);color:#fff}.wl .card h3{color:#fff}.wl .card ul{color:#fff;font-size:1rem}.wl li{font-weight:700;margin-bottom:4px}.wl li::marker{color:#8ad6a6}footer{border-top:1px solid #234f38}
 .il{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.45);color:#fff;font-size:.52rem;line-height:1.3;font-style:normal;padding:1px 6px;border-radius:999px;z-index:2}.cap{position:absolute;left:0;right:0;bottom:0;background:rgba(14,59,36,.8);color:#fff;font-weight:700;font-size:.95rem;padding:8px 12px;z-index:1;text-align:left}.mos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mos .ph{aspect-ratio:1;min-height:0;border:0}.mos .ph:first-child{grid-column:span 2;aspect-ratio:16/9}.mos .il{top:5px;bottom:auto}
 @media(min-width:820px){.mos{grid-template-columns:repeat(3,1fr)}.mos .ph:first-child{grid-column:auto;aspect-ratio:1}}
+.pk{border:1px solid var(--ln);border-radius:16px;padding:14px;margin:12px 0;background:var(--tint)}.pk h3{margin:0 0 6px}.pk .g{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.pk label.c{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--bg);border-radius:999px;padding:8px 12px;font-size:.92rem;font-weight:500;cursor:pointer}.pk label.c.on{background:var(--hero);color:#fff;border-color:var(--hero);font-weight:700}.pk input{accent-color:#14472c;width:auto;margin:0}
 </style>
 </head>
 <body>
@@ -121,7 +122,7 @@ pre{white-space:pre-wrap;background:var(--tint);border-radius:14px;padding:14px;
 <section id="kits" class="dk"><div class="w">
 <h2>Escolha a feira que combina com a sua rotina.</h2>
 <p class="sub">Temos opções para diferentes necessidades. Você escolhe o kit e a Nossa Feira prepara a seleção da semana.</p>
-<p class="sub" style="font-weight:700;color:#fff">Não gostou de algum item? Tire até 2 por kit e a gente compensa nos outros.</p>
+<p class="sub" style="font-weight:700;color:#fff">Kit Individual e Feira Cortado: você escolhe os itens da semana. Nos outros kits, tire até 2 itens e a gente compensa nos outros.</p>
 <div id="k-main"></div>
 <div class="grid g2" id="k-rest"></div>
 <p class="sub" style="margin-top:16px;font-size:.9rem">Imagens ilustrativas. A composição de cada kit varia toda semana.</p>
@@ -167,8 +168,8 @@ pre{white-space:pre-wrap;background:var(--tint);border-radius:14px;padding:14px;
 <section id="contatos" class="alt"><div class="w">
 <h2>Ficou com alguma dúvida?</h2>
 <details><summary>Como funciona a seleção semanal?</summary><p>A cada semana escolhemos frutas, legumes e verduras conforme a disponibilidade e montamos os kits. A lista da semana aparece na seção Feira da Semana.</p></details>
-<details><summary>Posso escolher os alimentos do meu kit?</summary><p>Não item por item. A composição de cada kit é definida pela seleção da semana.</p></details>
-<details><summary>Posso tirar algum item do meu kit?</summary><p>Sim. Em cada kit você pode tirar até 2 itens que não quer, e a gente compensa nos outros itens. É só informar no formulário de pedido.</p></details>
+<details><summary>Posso escolher os alimentos do meu kit?</summary><p>No Kit Individual e no Kit Feira Cortado, sim: você escolhe 5 frutas e 5 legumes e verduras da lista da semana. Nos outros kits, a composição é definida pela seleção da semana, e você pode tirar até 2 itens.</p></details>
+<details><summary>Posso tirar algum item do meu kit?</summary><p>Sim, nos kits de Frutas, de Legumes e Verduras e na Feira Completa: você pode tirar até 2 itens que não quer, e a gente compensa nos outros. É só informar no formulário de pedido. Nos kits Individual e Cortado, você já escolhe os itens.</p></details>
 <details><summary>Posso escolher o ponto de maturação das frutas?</summary><p>Você pode informar sua preferência no pedido. <span class="todo">Regra a definir pela empresa antes da publicação.</span></p></details>
 <details><summary>Como funciona a taxa de entrega?</summary><p>O valor do frete é combinado pelo WhatsApp, de acordo com o seu endereço, antes da confirmação do pagamento.</p></details>
 <details><summary>Quais são os dias de entrega e como funciona o agendamento?</summary><p>Entregamos às quintas, sextas e sábados. Cada dia tem um limite de pedidos: quando ele é atingido, os novos pedidos são agendados para o próximo dia de entrega. A data é confirmada com você pelo WhatsApp.</p></details>
@@ -212,6 +213,7 @@ pre{white-space:pre-wrap;background:var(--tint);border-radius:14px;padding:14px;
 <div id="fview"><h2>Seu pedido</h2>
 <p style="color:var(--mu)">Escolha os kits. O frete é combinado pelo WhatsApp, conforme o endereço, antes do pagamento.</p>
 <div id="sum"></div><div class="tot" id="tot"></div>
+<div id="pick"></div>
 <div class="f2"><h3 style="margin-top:22px">Seus dados</h3>
 <label>Nome completo</label><input id="nome" autocomplete="name">
 <label>WhatsApp ou telefone</label><input id="tel" inputmode="tel" autocomplete="tel">
@@ -223,7 +225,7 @@ pre{white-space:pre-wrap;background:var(--tint);border-radius:14px;padding:14px;
 <div class="r"><div><label>Bairro</label><input id="bairro"></div><div><label>Cidade</label><select id="cidade"><option value="">Escolha</option><option>Santo André</option><option>Mauá</option><option>São Bernardo do Campo</option><option>São Caetano do Sul</option><option>Ribeirão Pires</option></select></div></div>
 <h3 style="margin-top:22px">Preferências</h3>
 <label>Maturação das frutas (opcional)</label><select id="mat"><option value="">Sem preferência</option><option>Mais maduras</option><option>Mais firmes</option></select>
-<label>Itens que prefere não receber (até 2)</label><input id="skip" placeholder="Ex.: abacaxi, cebola">
+<label>Itens que prefere não receber (até 2, nos kits Frutas, Legumes e Completa)</label><input id="skip" placeholder="Ex.: abacaxi, cebola">
 <label>Observações (opcional)</label><textarea id="obs" rows="3"></textarea>
 </div>
 <div class="err" id="err" hidden></div>
@@ -250,8 +252,8 @@ var CONFIG={
   {id:"completa",destaque:1,foto:"completa",nome:"Feira Completa",desc:"Uma seleção completa para abastecer sua casa: o Kit de Frutas e o Kit de Legumes e Verduras reunidos em uma única entrega.",info:["Inclui uma seleção de frutas","Inclui uma seleção de legumes e verduras","Cerca de 20 kg, em média","Composição variável conforme a semana","Tire até 2 itens e compensamos nos outros"],preco:175.90,botao:"Pedir Feira Completa"},
   {id:"frutas",foto:"frutas",nome:"Kit de Frutas",desc:"Uma seleção semanal de frutas para facilitar os lanches, cafés da manhã e o consumo de frutas no dia a dia.",info:["Seleção de frutas da semana","Cerca de 10 kg, em média","Composição variável","Tire até 2 itens e compensamos nos outros"],preco:89.90,botao:"Pedir Kit de Frutas"},
   {id:"legumes",foto:"legumes",nome:"Kit de Legumes e Verduras",desc:"Uma seleção de legumes e verduras para acompanhar suas refeições e facilitar o preparo dos alimentos durante a semana.",info:["Seleção de legumes e verduras da semana","Cerca de 10 kg, em média","Composição variável","Tire até 2 itens e compensamos nos outros"],preco:89.90,botao:"Pedir Kit de Legumes e Verduras"},
-  {id:"individual",foto:"individual",nome:"Kit Individual",desc:"Uma opção prática para quem mora sozinho e deseja receber frutas, legumes e verduras em uma única cesta.",info:["5 frutas","5 legumes e verduras","Composição variável","Tire até 2 itens e compensamos nos outros"],preco:89.90,botao:"Pedir Kit Individual"},
-  {id:"cortado",foto:"cortado",nome:"Kit Feira Cortado",desc:"Uma seleção de alimentos cortados e embalados a vácuo, pensada para quem busca mais praticidade no preparo das refeições.",info:["Alimentos selecionados","Produtos cortados e embalados a vácuo","Composição conforme disponibilidade"],preco:99.90,botao:"Pedir Kit Cortado"}
+  {id:"individual",escolha:1,foto:"individual",nome:"Kit Individual",desc:"Uma opção prática para quem mora sozinho: você escolhe 5 frutas e 5 legumes e verduras da lista da semana.",info:["Você escolhe 5 frutas","Você escolhe 5 legumes e verduras","Itens da lista da semana"],preco:89.90,botao:"Pedir Kit Individual"},
+  {id:"cortado",escolha:1,foto:"cortado",nome:"Kit Feira Cortado",desc:"Os itens que você escolher, cortados e embalados a vácuo, para mais praticidade no preparo das refeições.",info:["Você escolhe 5 frutas","Você escolhe 5 legumes e verduras","Cortado e embalado a vácuo"],preco:99.90,botao:"Pedir Kit Cortado"}
  ],
  depoimentos:[
   {t:"Queria muito agradecer pelo kit que recebi. Sério, fiquei muito feliz! As frutas e os legumes estavam lindos, fresquíssimos e com uma qualidade que a gente sente de verdade. Dá pra ver o cuidado de vocês em selecionar tudo. E o atendimento foi excelente do começo ao fim. Já tô ansiosa pro próximo pedido. Vocês conquistaram a minha confiança! Obrigada por entregar produtos tão bons e com tanto carinho.",a:"Cliente Nossa Feira"},
@@ -278,18 +280,25 @@ function tot(){var n=0,v=0;CONFIG.kits.forEach(function(k){var q=cart[k.id]||0;n
 function draw(){var t=tot();
  $('sum').innerHTML=CONFIG.kits.map(function(k){var q=cart[k.id]||0;return '<div class="row"><div><b>'+k.nome+'</b><small>'+R(k.preco)+'</small></div><div class="q"><button onclick="chg(\''+k.id+'\',-1)" aria-label="Menos">−</button><span>'+q+'</span><button onclick="chg(\''+k.id+'\',1)" aria-label="Mais">+</button></div></div>'}).join('');
  $('tot').textContent='Valor dos produtos: '+R(t.v)+' (frete à parte)';
- $('bar').hidden=t.n===0;$('barx').textContent=t.n+(t.n>1?' kits':' kit')+' · '+R(t.v);}
+ pickHTML();$('bar').hidden=t.n===0;$('barx').textContent=t.n+(t.n>1?' kits':' kit')+' · '+R(t.v);}
+var sel={};
+function key(id,n){return id+'#'+n}
+function grp(ky,t,tit,arr,cur){return '<b id="ct-'+ky+t+'">'+tit+': '+cur.length+'/5</b><div class="g">'+arr.map(function(i){var on=cur.indexOf(i)>-1;return '<label class="c'+(on?' on':'')+'"><input type="checkbox" data-k="'+ky+'" data-t="'+t+'" value="'+i+'"'+(on?' checked':'')+' onchange="tg(this)">'+i+'</label>'}).join('')+'</div>'}
+function pickHTML(){var out='';CONFIG.kits.forEach(function(k){if(!k.escolha)return;var q=cart[k.id]||0;for(var n=1;n<=q;n++){var ky=key(k.id,n),s=sel[ky]=sel[ky]||{f:[],l:[]};out+='<div class="pk"><h3>'+k.nome+(q>1?' ('+n+')':'')+'</h3><p style="margin:0;color:var(--mu)">Escolha 5 frutas e 5 legumes e verduras da semana.</p>'+grp(ky,'f','Frutas',CONFIG.semana.frutas,s.f)+grp(ky,'l','Legumes e verduras',CONFIG.semana.legumes,s.l)+'</div>'}});$('pick').innerHTML=out}
+function tg(el){var k=el.dataset.k,t=el.dataset.t,a=sel[k][t],v=el.value,i=a.indexOf(v);if(el.checked){if(a.length>=5){el.checked=false;return}a.push(v)}else if(i>-1){a.splice(i,1)}el.parentNode.classList.toggle('on',el.checked);var b=$('ct-'+k+t);b.textContent=b.textContent.replace(/\d\/5/,a.length+'/5')}
 function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);draw()}
-function add(id){cart[id]=(cart[id]||0)+1;openP()}
+function add(id){cart[id]=(cart[id]||0)+1;openP();var k=CONFIG.kits.filter(function(x){return x.id===id})[0];if(k&&k.escolha){setTimeout(function(){$('pick').scrollIntoView({behavior:'smooth'})},50)}}
 function openP(){draw();$('fview').hidden=false;$('rview').hidden=true;$('pedido').hidden=false;$('pedido').scrollTop=0;document.body.style.overflow='hidden'}
 function closeP(){$('pedido').hidden=true;document.body.style.overflow=''}
 function back(){$('fview').hidden=false;$('rview').hidden=true;$('pedido').scrollTop=0}
 function review(){var e=$('err'),t=tot();e.hidden=true;
  if(!t.n){e.textContent='Escolha pelo menos um kit.';e.hidden=false;return}
+ var bad=[];CONFIG.kits.forEach(function(k){if(!k.escolha)return;for(var n=1;n<=(cart[k.id]||0);n++){var s=sel[key(k.id,n)]||{f:[],l:[]};if(s.f.length!==5||s.l.length!==5)bad.push(k.nome+(cart[k.id]>1?' ('+n+')':''))}});
+ if(bad.length){e.textContent='Escolha 5 frutas e 5 legumes e verduras em: '+bad.join(', ')+'.';e.hidden=false;return}
  var miss=[['nome','nome'],['tel','WhatsApp'],['cep','CEP'],['end','endereço'],['num','número'],['bairro','bairro'],['cidade','cidade']].filter(function(f){return !$(f[0]).value.trim()}).map(function(f){return f[1]});
  if(miss.length){e.textContent='Preencha: '+miss.join(', ')+'.';e.hidden=false;return}
  var v=function(i){return $(i).value.trim()};
- var m='*Pedido Nossa Feira*\nCliente: '+v('nome')+'\nWhatsApp: '+v('tel')+'\n\n*Kits*\n'+CONFIG.kits.filter(function(k){return cart[k.id]}).map(function(k){return cart[k.id]+'x '+k.nome+' - '+R(cart[k.id]*k.preco)}).join('\n')+'\n\nValor dos produtos: '+R(t.v)+' (frete a confirmar)\n\n*Entrega*\n'+v('end')+', '+v('num')+(v('comp')?' - '+v('comp'):'')+'\n'+v('bairro')+' - '+v('cidade')+'\nCEP: '+v('cep')+(v('dest')?'\nDestinatário: '+v('dest'):'')+(v('mat')?'\nMaturação das frutas: '+v('mat'):'')+(v('skip')?'\nItens que prefere não receber: '+v('skip'):'')+(v('obs')?'\nObservações: '+v('obs'):'')+'\n\nPedido sujeito à confirmação de disponibilidade, data de entrega e frete.';
+ var m='*Pedido Nossa Feira*\nCliente: '+v('nome')+'\nWhatsApp: '+v('tel')+'\n\n*Kits*\n'+CONFIG.kits.filter(function(k){return cart[k.id]}).map(function(k){var s=cart[k.id]+'x '+k.nome+' - '+R(cart[k.id]*k.preco);if(k.escolha){for(var n=1;n<=cart[k.id];n++){var z=sel[key(k.id,n)];s+='\n'+(cart[k.id]>1?'Kit '+n+':\n':'')+'Frutas: '+z.f.join(', ')+'\nLegumes e verduras: '+z.l.join(', ')}}return s}).join('\n')+'\n\nValor dos produtos: '+R(t.v)+' (frete a confirmar)\n\n*Entrega*\n'+v('end')+', '+v('num')+(v('comp')?' - '+v('comp'):'')+'\n'+v('bairro')+' - '+v('cidade')+'\nCEP: '+v('cep')+(v('dest')?'\nDestinatário: '+v('dest'):'')+(v('mat')?'\nMaturação das frutas: '+v('mat'):'')+(v('skip')?'\nItens que prefere não receber: '+v('skip'):'')+(v('obs')?'\nObservações: '+v('obs'):'')+'\n\nPedido sujeito à confirmação de disponibilidade, data de entrega e frete.';
  $('msg').textContent=m;$('send').href='https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent(m);
  $('fview').hidden=true;$('rview').hidden=false;$('pedido').scrollTop=0}
 </script>
